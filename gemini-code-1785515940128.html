@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Template & Document Studio Pro Govt Urdu No 01 School BNT</title>
+  
+  <!-- Google Fonts for Certificate Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Libraries for Direct PDF Generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg-dark: #0f172a;
+      --bg-card: #ffffff;
+      --sidebar-bg: #1e293b;
+      --border-color: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: #0f172a; color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Modern Navbar */
+    header { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-color); padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; z-index: 10; }
+    header h1 { font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em; }
+    header h1 span { color: var(--accent); }
+    .nav-tabs { display: flex; gap: 8px; background: #1e293b; padding: 4px; border-radius: 8px; border: 1px solid var(--border-color); }
+    .nav-btn { background: transparent; color: var(--text-muted); border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: all 0.2s; }
+    .nav-btn.active, .nav-btn:hover { background: var(--primary); color: #fff; }
+
+    /* Layout */
+    main { flex: 1; display: flex; overflow: hidden; position: relative; }
+    .view { display: none; width: 100%; height: 100%; }
+    .view.active { display: flex; }
+
+    /* Professional Sidebar */
+    #creator-view { flex-direction: row; }
+    .sidebar { width: 360px; background: var(--sidebar-bg); border-right: 1px solid var(--border-color); padding: 22px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; z-index: 5; }
+    .sidebar-section { display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 18px; }
+    .sidebar-section:last-child { border-bottom: none; }
+    .sidebar h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
+    
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: #cbd5e1; }
+    .form-group select, .form-group input[type="text"], .form-group input[type="number"], .form-group input[type="file"], .form-group input[type="color"] {
+      padding: 9px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.88rem; outline: none; background: #0f172a; color: #fff; transition: border-color 0.2s;
+    }
+    .form-group select:focus, .form-group input:focus { border-color: var(--accent); }
+
+    .btn { background: var(--primary); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; font-size: 0.9rem; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #334155; color: #f1f5f9; }
+    .btn-secondary:hover { background: #475569; }
+    .btn-success { background: #16a34a; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: #dc2626; }
+    .btn-danger:hover { background: #b91c1c; }
+
+    /* Style Button Controls (Bold/Italic/Underline) */
+    .style-btn-group { display: flex; gap: 6px; }
+    .style-btn { flex: 1; padding: 8px; background: #0f172a; border: 1px solid var(--border-color); color: #fff; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s; text-align: center; }
+    .style-btn.active { background: var(--primary); border-color: var(--accent); }
+
+    /* Workstation & Paper Canvas */
+    .canvas-container { flex: 1; background: #0b0f19; padding: 40px; overflow: auto; display: flex; justify-content: center; align-items: flex-start; position: relative; }
+    
+    .paper-canvas-base {
+      position: relative;
+      background-color: #ffffff;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      background-size: 100% 100% !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      flex-shrink: 0;
+      border-radius: 2px;
+    }
+
+    /* Draggable Canvas Item */
+    .textbox-item { 
+      position: absolute; 
+      border: 1.5px dashed #38bdf8; 
+      background: rgba(255, 255, 255, 0.85); 
+      border-radius: 4px; 
+      box-sizing: border-box; 
+      cursor: move;
+      display: flex;
+    }
+    .textbox-item.select-type { border-color: #f59e0b; }
+    .textbox-item.date-type { border-color: #10b981; }
+    .textbox-item.selected { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3); }
+    
+    .delete-tb { 
+      position: absolute; top: -10px; right: -10px; width: 20px; height: 20px;
+      background: #dc2626; color: #ffffff; border-radius: 50%;
+      display: flex; justify-content: center; align-items: center;
+      font-weight: bold; font-size: 0.85rem; line-height: 1; cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.1s ease; z-index: 10;
+    }
+
+    .textbox-item:hover .delete-tb { opacity: 1; pointer-events: auto; }
+    .delete-tb:hover { background: #991b1b; transform: scale(1.15); }
+    
+    .textbox-content { 
+      outline: none; width: 100%; font-size: 16px; color: #000000; 
+      overflow: hidden; word-break: break-word; white-space: pre-wrap; padding: 6px; box-sizing: border-box; 
+    }
+
+    .preview-badge {
+      font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; font-weight: 600;
+      position: absolute; bottom: -20px; left: 0; pointer-events: none; white-space: nowrap;
+    }
+    .select-type .preview-badge { background: #fef3c7; color: #92400e; }
+    .date-type .preview-badge { background: #d1fae5; color: #065f46; }
+
+    /* Saved Templates View Grid */
+    #saved-view { padding: 36px; flex-direction: column; gap: 24px; overflow-y: auto; background: #0b0f19; }
+    .saved-header-row { display: flex; justify-content: space-between; align-items: center; }
+    .template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .template-card { background: var(--sidebar-bg); border-radius: 12px; border: 1px solid var(--border-color); padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); transition: transform 0.2s, border-color 0.2s; }
+    .template-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .template-card h3 { font-size: 1.1rem; color: #ffffff; font-weight: 700; }
+    .template-card p { font-size: 0.85rem; color: var(--text-muted); }
+    .template-preview-box { height: 150px; background-size: contain !important; background-repeat: no-repeat !important; background-position: center !important; background-color: #0f172a; border: 1px solid var(--border-color); border-radius: 8px; }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+
+    /* Viewer / Filler Mode */
+    #filler-view { flex-direction: column; align-items: center; padding: 36px; overflow-y: auto; gap: 24px; background: #0b0f19; }
+    .filler-actions { display: flex; gap: 14px; background: var(--sidebar-bg); padding: 14px 28px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.4); z-index: 5; }
+    
+    .field-locked { position: absolute; border: none !important; background: transparent !important; pointer-events: none; box-sizing: border-box; overflow: hidden; white-space: pre-wrap; word-break: break-word; padding: 6px; display: flex; }
+    .field-editable { position: absolute; border: none !important; background: transparent !important; outline: none !important; box-sizing: border-box; overflow: hidden; white-space: pre-wrap; word-break: break-word; padding: 6px; border-radius: 4px; transition: background 0.2s; display: flex; }
+    .field-editable:focus { background: rgba(255, 255, 255, 0.2) !important; }
+
+    .field-select-container { position: absolute; display: flex; box-sizing: border-box; }
+    .field-select-dropdown { width: 100%; border: 1px dashed var(--accent); background: rgba(255, 255, 255, 0.9); border-radius: 4px; outline: none; font-family: inherit; cursor: pointer; padding: 2px 6px; }
+    .field-select-dropdown:focus { border-style: solid; border-color: var(--primary); background: #ffffff; }
+
+    .exporting-pdf .field-editable { background: transparent !important; }
+    .exporting-pdf .field-select-dropdown { border: none !important; background: transparent !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎨 <span>Studio</span> Govt Urdu No 01 School BNT</h1>
+    <div class="nav-tabs">
+      <button class="nav-btn" id="nav-btn-creator" onclick="startNewTemplate()">Create Template</button>
+      <button class="nav-btn active" id="nav-btn-saved" onclick="switchView('saved-view')">Saved Templates</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. CREATOR VIEW -->
+    <section id="creator-view" class="view">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h2>1. Paper Setup</h2>
+          <div class="form-group">
+            <label for="template-name">Template Title</label>
+            <input type="text" id="template-name" placeholder="Title" value="Certificate Template">
+          </div>
+
+          <div class="form-group">
+            <label for="paper-size">Paper Dimensions Preset</label>
+            <select id="paper-size" onchange="handlePaperSizeChange()">
+              <option value="a4-landscape" selected>A4 Landscape (842 x 595 px)</option>
+              <option value="a4-portrait">A4 Portrait (595 x 842 px)</option>
+              <option value="a3-landscape">A3 Landscape (1191 x 842 px)</option>
+              <option value="a5-landscape">A5 Landscape (595 x 420 px)</option>
+              <option value="letter">US Letter (612 x 792 px)</option>
+              <option value="legal">US Legal (612 x 1008 px)</option>
+              <option value="id-card">ID Card / Badge (450 x 280 px)</option>
+              <option value="square">Square Post (600 x 600 px)</option>
+              <option value="custom">⚙️ Custom Size...</option>
+            </select>
+          </div>
+
+          <div id="custom-size-controls" style="display: none; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Width (px)</label>
+              <input type="number" id="custom-width" value="800" min="100" max="2500" onchange="applyCustomSize()">
+            </div>
+            <div class="form-group">
+              <label>Height (px)</label>
+              <input type="number" id="custom-height" value="600" min="100" max="2500" onchange="applyCustomSize()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bg-upload">Background Image Upload</label>
+            <input type="file" id="bg-upload" accept="image/*" onchange="handleBgUpload(event)">
+            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 8px; margin-top: 4px;" onclick="clearBgImage()">Clear Background Image</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h2>2. Add Elements</h2>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button class="btn btn-secondary" onclick="addTextBox()">+ Add Movable Text Box</button>
+            <button class="btn btn-secondary" style="background: #0284c7;" onclick="addSelectBox()">Add selction</button>
+            <button class="btn btn-secondary" style="background: #059669;" onclick="addDateBox()">+ Add Auto-Date Field 📅</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section" id="formatting-panel" style="opacity: 0.4; pointer-events: none;">
+          <h2>3. Selected Element Properties</h2>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Font Size (px)</label>
+              <input type="number" id="prop-font-size" value="18" min="8" max="120" onchange="updateSelectedBoxStyle()">
+            </div>
+            <div class="form-group">
+              <label>Color</label>
+              <input type="color" id="prop-color" value="#000000" onchange="updateSelectedBoxStyle()" style="height: 38px; width: 100%; cursor: pointer;">
+            </div>
+          </div>
+
+          <!-- Font Style & Family Options -->
+          <div class="form-group">
+            <label>Font Family / Style</label>
+            <select id="prop-font-family" onchange="updateSelectedBoxStyle()">
+              <option value="'Inter', sans-serif">Standard Modern (Inter)</option>
+              <option value="'Cinzel', serif">Certificate Classic (Cinzel Serif)</option>
+              <option value="'Playfair Display', serif">Elegant Elegant (Playfair)</option>
+              <option value="'Great Vibes', cursive">Script / Cursive Signature (Great Vibes)</option>
+              <option value="'Courier New', monospace">Technical (Monospace)</option>
+              <option value="'Georgia', serif">Traditional Serif (Georgia)</option>
+              <option value="'Impact', sans-serif">Bold Heavy (Impact)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Text Formatting</label>
+            <div class="style-btn-group">
+              <button class="style-btn" id="btn-bold" onclick="toggleStyle('bold')">B</button>
+              <button class="style-btn" id="btn-italic" onclick="toggleStyle('italic')" style="font-style: italic;">I</button>
+              <button class="style-btn" id="btn-underline" onclick="toggleStyle('underline')" style="text-decoration: underline;">U</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Horizontal Align</label>
+              <select id="prop-align-h" onchange="updateSelectedBoxStyle()">
+                <option value="left">Left</option>
+                <option value="center" selected>Center</option>
+                <option value="right">Right</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Vertical Position</label>
+              <select id="prop-align-v" onchange="updateSelectedBoxStyle()">
+                <option value="flex-start">Top</option>
+                <option value="center" selected>Middle / Center</option>
+                <option value="flex-end">Bottom</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label>Width (px)</label>
+              <input type="number" id="prop-width" value="220" min="50" onchange="updateSelectedBoxStyle()">
+            </div>
+            <div class="form-group">
+              <label>Height (px)</label>
+              <input type="number" id="prop-height" value="70" min="30" onchange="updateSelectedBoxStyle()">
+            </div>
+          </div>
+
+          <div class="form-group" id="select-options-group" style="display: none;">
+            <label for="prop-select-options">Dropdown Options (Comma separated)</label>
+            <input type="text" id="prop-select-options" value="Option 1, Option 2, Option 3" placeholder="Pass, Fail" onchange="updateSelectedBoxStyle()">
+          </div>
+
+          <div class="form-group" id="lock-option-group" style="margin-top: 6px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; color: #e2e8f0;">
+              <input type="checkbox" id="prop-lock" onchange="updateSelectedBoxStyle()" style="width: 16px; height: 16px;">
+              <strong>Lock Text Content</strong> (Make Read-Only)
+            </label>
+          </div>
+        </div>
+
+        <div class="sidebar-section" style="margin-top: auto;">
+          <button class="btn btn-success" style="width: 100%; font-size: 1rem; padding: 12px;" onclick="saveTemplate()">💾 Save Template</button>
+        </div>
+      </aside>
+
+      <div class="canvas-container">
+        <div id="paper-canvas" class="paper-canvas-base"></div>
+      </div>
+    </section>
+
+    <!-- 2. SAVED TEMPLATES VIEW -->
+    <section id="saved-view" class="view active">
+      <div class="saved-header-row">
+        <h2 style="font-size: 1.5rem; color: #ffffff;">Your Saved Templates</h2>
+        <div>
+          <input type="file" id="import-file-input" accept=".json" style="display: none;" onchange="importTemplate(event)">
+          <button class="btn btn-secondary" onclick="document.getElementById('import-file-input').click()">📥 Import Template (.json)</button>
+        </div>
+      </div>
+      <div id="template-grid" class="template-grid"></div>
+    </section>
+
+    <!-- 3. FILLER & PRINT VIEW -->
+    <section id="filler-view" class="view">
+      <div class="filler-actions">
+        <button class="btn btn-secondary" onclick="switchView('saved-view')">← Back to Saved Templates</button>
+        <button class="btn btn-success" id="download-pdf-btn" onclick="downloadPDF()">📥 Download High-Quality PDF</button>
+      </div>
+      <div id="filler-paper" class="paper-canvas-base"></div>
+    </section>
+  </main>
+
+  <script>
+    const paperPresets = {
+      "a4-landscape": { width: 842, height: 595 },
+      "a4-portrait": { width: 595, height: 842 },
+      "a3-landscape": { width: 1191, height: 842 },
+      "a5-landscape": { width: 595, height: 420 },
+      "letter": { width: 612, height: 792 },
+      "legal": { width: 612, height: 1008 },
+      "id-card": { width: 450, height: 280 },
+      "square": { width: 600, height: 600 }
+    };
+
+    let currentBgImage = "";
+    let elementCount = 0;
+    let selectedBoxId = null;
+    let editingTemplateId = null;
+    let currentActiveTemplate = null;
+    let currentDimensions = { width: 842, height: 595 };
+    let savedTemplates = JSON.parse(localStorage.getItem("studio_templates_v3") || "[]");
+
+    window.onload = function() {
+      handlePaperSizeChange();
+      switchView('saved-view');
+    };
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      
+      document.getElementById(viewId).classList.add("active");
+      
+      if (viewId === "saved-view") {
+        renderSavedTemplates();
+        document.getElementById("nav-btn-saved").classList.add("active");
+      } else if (viewId === "creator-view") {
+        document.getElementById("nav-btn-creator").classList.add("active");
+      }
+    }
+
+    function startNewTemplate() {
+      editingTemplateId = null;
+      document.getElementById("template-name").value = "Certificate Template";
+      currentBgImage = "";
+      document.getElementById("paper-canvas").style.backgroundImage = "none";
+      document.getElementById("paper-canvas").innerHTML = "";
+      document.getElementById("paper-size").value = "a4-landscape";
+      handlePaperSizeChange();
+      switchView('creator-view');
+    }
+
+    function handlePaperSizeChange() {
+      const selectedValue = document.getElementById("paper-size").value;
+      const customControls = document.getElementById("custom-size-controls");
+
+      if (selectedValue === "custom") {
+        customControls.style.display = "grid";
+        applyCustomSize();
+      } else {
+        customControls.style.display = "none";
+        const preset = paperPresets[selectedValue];
+        if (preset) {
+          currentDimensions = { width: preset.width, height: preset.height };
+          setPaperCanvasDimensions(preset.width, preset.height);
+        }
+      }
+    }
+
+    function applyCustomSize() {
+      const w = parseInt(document.getElementById("custom-width").value) || 800;
+      const h = parseInt(document.getElementById("custom-height").value) || 600;
+      currentDimensions = { width: w, height: h };
+      setPaperCanvasDimensions(w, h);
+    }
+
+    function setPaperCanvasDimensions(width, height) {
+      const canvas = document.getElementById("paper-canvas");
+      canvas.style.width = width + "px";
+      canvas.style.height = height + "px";
+    }
+
+    function handleBgUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          currentBgImage = e.target.result;
+          document.getElementById("paper-canvas").style.backgroundImage = `url("${currentBgImage}")`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearBgImage() {
+      currentBgImage = "";
+      document.getElementById("paper-canvas").style.backgroundImage = "none";
+      document.getElementById("bg-upload").value = "";
+    }
+
+    function getTodayFormattedDDMMYYYY() {
+      const today = new Date();
+      const dd = String(today.getDate()).padStart(2, '0');
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const yyyy = today.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function addTextBox(data = null) {
+      elementCount++;
+      const canvas = document.getElementById("paper-canvas");
+      const id = `tb-${Date.now()}-${elementCount}`;
+
+      const tb = document.createElement("div");
+      tb.className = "textbox-item";
+      tb.id = id;
+
+      tb.style.left = data ? data.left : "50px";
+      tb.style.top = data ? data.top : "50px";
+      tb.style.width = data ? data.width : "220px";
+      tb.style.height = data ? data.height : "70px";
+
+      const alignH = data ? data.alignH : "center";
+      const alignV = data ? data.alignV : "center";
+      tb.style.alignItems = alignV;
+
+      const fontSize = data ? data.fontSize : "18px";
+      const fontColor = data ? data.color : "#000000";
+      const fontFamily = data ? data.fontFamily : "'Inter', sans-serif";
+      const fontWeight = data ? (data.isBold ? "bold" : "normal") : "normal";
+      const fontStyle = data ? (data.isItalic ? "italic" : "normal") : "normal";
+      const textDecoration = data ? (data.isUnderline ? "underline" : "none") : "none";
+      const textValue = data ? data.text : "Enter Text Here";
+      const isLocked = data ? data.isLocked : false;
+
+      tb.dataset.type = "text";
+      tb.dataset.isLocked = isLocked;
+      tb.dataset.alignH = alignH;
+      tb.dataset.alignV = alignV;
+      tb.dataset.fontFamily = fontFamily;
+      tb.dataset.isBold = fontWeight === "bold";
+      tb.dataset.isItalic = fontStyle === "italic";
+      tb.dataset.isUnderline = textDecoration === "underline";
+
+      tb.innerHTML = `
+        <span class="delete-tb" onclick="deleteBox('${id}', event)">×</span>
+        <div class="textbox-content" contenteditable="true" style="font-size: ${fontSize}; color: ${fontColor}; font-family: ${fontFamily}; font-weight: ${fontWeight}; font-style: ${fontStyle}; text-decoration: ${textDecoration}; text-align: ${alignH};">${textValue}</div>
+      `;
+
+      canvas.appendChild(tb);
+      makeDraggable(tb);
+
+      tb.addEventListener("mousedown", function() {
+        selectTextBox(id);
+      });
+
+      selectTextBox(id);
+    }
+
+    function addSelectBox(data = null) {
+      elementCount++;
+      const canvas = document.getElementById("paper-canvas");
+      const id = `sb-${Date.now()}-${elementCount}`;
+
+      const tb = document.createElement("div");
+      tb.className = "textbox-item select-type";
+      tb.id = id;
+
+      tb.style.left = data ? data.left : "50px";
+      tb.style.top = data ? data.top : "140px";
+      tb.style.width = data ? data.width : "220px";
+      tb.style.height = data ? data.height : "70px";
+
+      const alignH = data ? data.alignH : "center";
+      const alignV = data ? data.alignV : "center";
+      tb.style.alignItems = alignV;
+
+      const fontSize = data ? data.fontSize : "18px";
+      const fontColor = data ? data.color : "#000000";
+      const fontFamily = data ? data.fontFamily : "'Inter', sans-serif";
+      const fontWeight = data ? (data.isBold ? "bold" : "normal") : "bold";
+      const fontStyle = data ? (data.isItalic ? "italic" : "normal") : "normal";
+      const textDecoration = data ? (data.isUnderline ? "underline" : "none") : "none";
+      const options = data ? data.options : "Grade A, Grade B, Grade C, Distinction";
+
+      tb.dataset.type = "select";
+      tb.dataset.options = options;
+      tb.dataset.alignH = alignH;
+      tb.dataset.alignV = alignV;
+      tb.dataset.fontFamily = fontFamily;
+      tb.dataset.isBold = fontWeight === "bold";
+      tb.dataset.isItalic = fontStyle === "italic";
+      tb.dataset.isUnderline = textDecoration === "underline";
+
+      tb.innerHTML = `
+        <span class="delete-tb" onclick="deleteBox('${id}', event)">×</span>
+        <div class="textbox-content" style="font-size: ${fontSize}; color: ${fontColor}; font-family: ${fontFamily}; font-weight: ${fontWeight}; font-style: ${fontStyle}; text-decoration: ${textDecoration}; text-align: ${alignH};">[Dropdown: ${options.split(',')[0].trim()}]</div>
+        <span class="preview-badge">Dropdown Field</span>
+      `;
+
+      canvas.appendChild(tb);
+      makeDraggable(tb);
+
+      tb.addEventListener("mousedown", function() {
+        selectTextBox(id);
+      });
+
+      selectTextBox(id);
+    }
+
+    function addDateBox(data = null) {
+      elementCount++;
+      const canvas = document.getElementById("paper-canvas");
+      const id = `db-${Date.now()}-${elementCount}`;
+
+      const tb = document.createElement("div");
+      tb.className = "textbox-item date-type";
+      tb.id = id;
+
+      tb.style.left = data ? data.left : "50px";
+      tb.style.top = data ? data.top : "230px";
+      tb.style.width = data ? data.width : "200px";
+      tb.style.height = data ? data.height : "60px";
+
+      const alignH = data ? data.alignH : "center";
+      const alignV = data ? data.alignV : "center";
+      tb.style.alignItems = alignV;
+
+      const fontSize = data ? data.fontSize : "16px";
+      const fontColor = data ? data.color : "#000000";
+      const fontFamily = data ? data.fontFamily : "'Inter', sans-serif";
+      const fontWeight = data ? (data.isBold ? "bold" : "normal") : "normal";
+      const fontStyle = data ? (data.isItalic ? "italic" : "normal") : "normal";
+      const textDecoration = data ? (data.isUnderline ? "underline" : "none") : "none";
+
+      tb.dataset.type = "date";
+      tb.dataset.alignH = alignH;
+      tb.dataset.alignV = alignV;
+      tb.dataset.fontFamily = fontFamily;
+      tb.dataset.isBold = fontWeight === "bold";
+      tb.dataset.isItalic = fontStyle === "italic";
+      tb.dataset.isUnderline = textDecoration === "underline";
+
+      tb.innerHTML = `
+        <span class="delete-tb" onclick="deleteBox('${id}', event)">×</span>
+        <div class="textbox-content" style="font-size: ${fontSize}; color: ${fontColor}; font-family: ${fontFamily}; font-weight: ${fontWeight}; font-style: ${fontStyle}; text-decoration: ${textDecoration}; text-align: ${alignH};">[📅 Auto Date: DD-MM-YYYY]</div>
+        <span class="preview-badge">Auto Date (DD-MM-YYYY)</span>
+      `;
+
+      canvas.appendChild(tb);
+      makeDraggable(tb);
+
+      tb.addEventListener("mousedown", function() {
+        selectTextBox(id);
+      });
+
+      selectTextBox(id);
+    }
+
+    function deleteBox(id, event) {
+      event.stopPropagation();
+      const el = document.getElementById(id);
+      if (el) el.remove();
+      if (selectedBoxId === id) {
+        selectedBoxId = null;
+        document.getElementById("formatting-panel").style.opacity = "0.4";
+        document.getElementById("formatting-panel").style.pointerEvents = "none";
+      }
+    }
+
+    function selectTextBox(id) {
+      document.querySelectorAll(".textbox-item").forEach(b => b.classList.remove("selected"));
+      selectedBoxId = id;
+      const box = document.getElementById(id);
+      if (!box) return;
+
+      box.classList.add("selected");
+      const content = box.querySelector(".textbox-content");
+      const panel = document.getElementById("formatting-panel");
+      
+      panel.style.opacity = "1";
+      panel.style.pointerEvents = "auto";
+
+      const isSelect = box.dataset.type === "select";
+      const isText = box.dataset.type === "text";
+
+      document.getElementById("select-options-group").style.display = isSelect ? "flex" : "none";
+      document.getElementById("lock-option-group").style.display = isText ? "flex" : "none";
+
+      document.getElementById("prop-font-size").value = parseInt(window.getComputedStyle(content).fontSize) || 18;
+      document.getElementById("prop-color").value = rgbToHex(window.getComputedStyle(content).color) || "#000000";
+      document.getElementById("prop-font-family").value = box.dataset.fontFamily || "'Inter', sans-serif";
+      document.getElementById("prop-width").value = parseInt(box.style.width) || box.offsetWidth;
+      document.getElementById("prop-height").value = parseInt(box.style.height) || box.offsetHeight;
+      document.getElementById("prop-align-h").value = box.dataset.alignH || "center";
+      document.getElementById("prop-align-v").value = box.dataset.alignV || "center";
+
+      // Style toggles
+      document.getElementById("btn-bold").classList.toggle("active", box.dataset.isBold === "true");
+      document.getElementById("btn-italic").classList.toggle("active", box.dataset.isItalic === "true");
+      document.getElementById("btn-underline").classList.toggle("active", box.dataset.isUnderline === "true");
+
+      if (isSelect) {
+        document.getElementById("prop-select-options").value = box.dataset.options || "Option 1, Option 2";
+      } else if (isText) {
+        document.getElementById("prop-lock").checked = box.dataset.isLocked === "true";
+      }
+    }
+
+    function toggleStyle(type) {
+      if (!selectedBoxId) return;
+      const box = document.getElementById(selectedBoxId);
+      const content = box.querySelector(".textbox-content");
+
+      if (type === "bold") {
+        const isBold = box.dataset.isBold !== "true";
+        box.dataset.isBold = isBold;
+        content.style.fontWeight = isBold ? "bold" : "normal";
+        document.getElementById("btn-bold").classList.toggle("active", isBold);
+      } else if (type === "italic") {
+        const isItalic = box.dataset.isItalic !== "true";
+        box.dataset.isItalic = isItalic;
+        content.style.fontStyle = isItalic ? "italic" : "normal";
+        document.getElementById("btn-italic").classList.toggle("active", isItalic);
+      } else if (type === "underline") {
+        const isUnderline = box.dataset.isUnderline !== "true";
+        box.dataset.isUnderline = isUnderline;
+        content.style.textDecoration = isUnderline ? "underline" : "none";
+        document.getElementById("btn-underline").classList.toggle("active", isUnderline);
+      }
+    }
+
+    function updateSelectedBoxStyle() {
+      if (!selectedBoxId) return;
+      const box = document.getElementById(selectedBoxId);
+      const content = box.querySelector(".textbox-content");
+
+      const alignH = document.getElementById("prop-align-h").value;
+      const alignV = document.getElementById("prop-align-v").value;
+      const fontFamily = document.getElementById("prop-font-family").value;
+
+      content.style.fontSize = document.getElementById("prop-font-size").value + "px";
+      content.style.color = document.getElementById("prop-color").value;
+      content.style.fontFamily = fontFamily;
+      content.style.textAlign = alignH;
+      
+      box.style.alignItems = alignV;
+      box.style.width = document.getElementById("prop-width").value + "px";
+      box.style.height = document.getElementById("prop-height").value + "px";
+      
+      box.dataset.alignH = alignH;
+      box.dataset.alignV = alignV;
+      box.dataset.fontFamily = fontFamily;
+
+      if (box.dataset.type === "select") {
+        const opts = document.getElementById("prop-select-options").value;
+        box.dataset.options = opts;
+        const firstOpt = opts.split(',')[0].trim();
+        content.innerText = `[Dropdown: ${firstOpt}]`;
+      } else if (box.dataset.type === "text") {
+        box.dataset.isLocked = document.getElementById("prop-lock").checked;
+      }
+    }
+
+    function makeDraggable(element) {
+      let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+
+      element.onmousedown = dragMouseDown;
+
+      function dragMouseDown(e) {
+        if (e.target.classList.contains('delete-tb')) return;
+
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        document.onmouseup = closeDragElement;
+        document.onmousemove = elementDrag;
+      }
+
+      function elementDrag(e) {
+        e.preventDefault();
+        pos1 = pos3 - e.clientX;
+        pos2 = pos4 - e.clientY;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+
+        const parent = element.parentElement;
+        let newTop = element.offsetTop - pos2;
+        let newLeft = element.offsetLeft - pos1;
+
+        if (newTop >= 0 && newTop + element.offsetHeight <= parent.offsetHeight) {
+          element.style.top = newTop + "px";
+        }
+        if (newLeft >= 0 && newLeft + element.offsetWidth <= parent.offsetWidth) {
+          element.style.left = newLeft + "px";
+        }
+
+        if (selectedBoxId === element.id) {
+          document.getElementById("prop-width").value = element.offsetWidth;
+          document.getElementById("prop-height").value = element.offsetHeight;
+        }
+      }
+
+      function closeDragElement() {
+        document.onmouseup = null;
+        document.onmousemove = null;
+      }
+    }
+
+    function rgbToHex(rgb) {
+      if (!rgb || rgb.indexOf("rgb") === -1) return "#000000";
+      const rgbValues = rgb.match(/\d+/g);
+      if (!rgbValues || rgbValues.length < 3) return "#000000";
+      return "#" + ((1 << 24) + (parseInt(rgbValues[0]) << 16) + (parseInt(rgbValues[1]) << 8) + parseInt(rgbValues[2])).toString(16).slice(1);
+    }
+
+    function saveTemplate() {
+      const name = document.getElementById("template-name").value.trim();
+      if (!name) {
+        alert("Please enter a template name.");
+        return;
+      }
+
+      const boxes = [];
+      document.querySelectorAll(".textbox-item").forEach(tb => {
+        const content = tb.querySelector(".textbox-content");
+        const type = tb.dataset.type || "text";
+
+        boxes.push({
+          type: type,
+          left: tb.style.left,
+          top: tb.style.top,
+          width: tb.style.width,
+          height: tb.style.height,
+          fontSize: content.style.fontSize,
+          color: content.style.color,
+          fontFamily: tb.dataset.fontFamily || "'Inter', sans-serif",
+          isBold: tb.dataset.isBold === "true",
+          isItalic: tb.dataset.isItalic === "true",
+          isUnderline: tb.dataset.isUnderline === "true",
+          alignH: tb.dataset.alignH || "center",
+          alignV: tb.dataset.alignV || "center",
+          text: type === "text" ? content.innerText : "",
+          options: type === "select" ? tb.dataset.options : "",
+          isLocked: tb.dataset.isLocked === "true"
+        });
+      });
+
+      if (editingTemplateId) {
+        const index = savedTemplates.findIndex(t => t.id === editingTemplateId);
+        if (index !== -1) {
+          savedTemplates[index] = {
+            id: editingTemplateId,
+            name: name,
+            dimensions: currentDimensions,
+            bgImage: currentBgImage,
+            boxes: boxes
+          };
+        }
+      } else {
+        const newTemplate = {
+          id: Date.now(),
+          name: name,
+          dimensions: currentDimensions,
+          bgImage: currentBgImage,
+          boxes: boxes
+        };
+        savedTemplates.push(newTemplate);
+      }
+
+      try {
+        localStorage.setItem("studio_templates_v3", JSON.stringify(savedTemplates));
+        alert(editingTemplateId ? "Template updated successfully!" : "Template saved successfully!");
+        editingTemplateId = null;
+        switchView("saved-view");
+      } catch (e) {
+        alert("Background image size is too large for local storage. Try a smaller file size.");
+      }
+    }
+
+    function renderSavedTemplates() {
+      const grid = document.getElementById("template-grid");
+      grid.innerHTML = "";
+
+      if (savedTemplates.length === 0) {
+        grid.innerHTML = "<p style='color: var(--text-muted); font-size: 1.1rem;'>No saved templates yet. Click <strong>'Create Template'</strong> above or <strong>'Import Template'</strong> to get started!</p>";
+        return;
+      }
+
+      savedTemplates.forEach(tpl => {
+        const card = document.createElement("div");
+        card.className = "template-card";
+        const bgStyle = tpl.bgImage ? `background-image: url("${tpl.bgImage}");` : "";
+        const sizeInfo = tpl.dimensions ? `${tpl.dimensions.width}x${tpl.dimensions.height}px` : "Standard";
+
+        card.innerHTML = `
+          <h3>${tpl.name}</h3>
+          <p>Dimensions: <strong>${sizeInfo}</strong> | Fields: <strong>${tpl.boxes.length}</strong></p>
+          <div class="template-preview-box" style="${bgStyle}"></div>
+          <div class="card-actions">
+            <button class="btn btn-success" style="flex:1;" onclick="openTemplateFiller(${tpl.id})">Open & Fill</button>
+            <button class="btn btn-secondary" onclick="editTemplate(${tpl.id})" title="Edit Template Layout">✏️ Edit</button>
+            <button class="btn btn-secondary" onclick="exportTemplate(${tpl.id})" title="Export Template File">📤 Export</button>
+            <button class="btn btn-danger" onclick="deleteTemplate(${tpl.id})" title="Delete Template">🗑️</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function editTemplate(id) {
+      const tpl = savedTemplates.find(t => t.id === id);
+      if (!tpl) return;
+
+      editingTemplateId = tpl.id;
+      document.getElementById("template-name").value = tpl.name;
+      
+      const canvas = document.getElementById("paper-canvas");
+      canvas.innerHTML = "";
+
+      currentBgImage = tpl.bgImage || "";
+      if (currentBgImage) {
+        canvas.style.backgroundImage = `url("${currentBgImage}")`;
+      } else {
+        canvas.style.backgroundImage = "none";
+      }
+
+      if (tpl.dimensions) {
+        currentDimensions = tpl.dimensions;
+        document.getElementById("paper-size").value = "custom";
+        document.getElementById("custom-size-controls").style.display = "grid";
+        document.getElementById("custom-width").value = tpl.dimensions.width;
+        document.getElementById("custom-height").value = tpl.dimensions.height;
+        setPaperCanvasDimensions(tpl.dimensions.width, tpl.dimensions.height);
+      }
+
+      tpl.boxes.forEach(box => {
+        if (box.type === "select") {
+          addSelectBox(box);
+        } else if (box.type === "date") {
+          addDateBox(box);
+        } else {
+          addTextBox(box);
+        }
+      });
+
+      switchView("creator-view");
+    }
+
+    function exportTemplate(id) {
+      const tpl = savedTemplates.find(t => t.id === id);
+      if (!tpl) return;
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tpl, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", tpl.name.replace(/[^a-z0-9]/gi, '_').toLowerCase() + "_template.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importTemplate(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const importedTpl = JSON.parse(e.target.result);
+          if (!importedTpl.name || !importedTpl.boxes) {
+            throw new Error("Invalid template structure.");
+          }
+          
+          importedTpl.id = Date.now();
+          savedTemplates.push(importedTpl);
+          localStorage.setItem("studio_templates_v3", JSON.stringify(savedTemplates));
+          renderSavedTemplates();
+          alert("Template imported successfully!");
+        } catch (err) {
+          alert("Failed to import template. Please make sure it is a valid template JSON file.");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function deleteTemplate(id) {
+      if (confirm("Delete this template?")) {
+        savedTemplates = savedTemplates.filter(t => t.id !== id);
+        localStorage.setItem("studio_templates_v3", JSON.stringify(savedTemplates));
+        renderSavedTemplates();
+      }
+    }
+
+    function openTemplateFiller(id) {
+      const tpl = savedTemplates.find(t => t.id === id);
+      if (!tpl) return;
+
+      currentActiveTemplate = tpl;
+      const fillerPaper = document.getElementById("filler-paper");
+      
+      const width = tpl.dimensions ? tpl.dimensions.width : 842;
+      const height = tpl.dimensions ? tpl.dimensions.height : 595;
+
+      fillerPaper.style.width = width + "px";
+      fillerPaper.style.height = height + "px";
+      
+      if (tpl.bgImage) {
+        fillerPaper.style.backgroundImage = `url("${tpl.bgImage}")`;
+      } else {
+        fillerPaper.style.backgroundImage = "none";
+      }
+
+      fillerPaper.innerHTML = "";
+
+      const formattedDateToday = getTodayFormattedDDMMYYYY();
+
+      tpl.boxes.forEach(box => {
+        const el = document.createElement("div");
+        el.style.left = box.left;
+        el.style.top = box.top;
+        el.style.width = box.width;
+        el.style.height = box.height;
+        el.style.alignItems = box.alignV || "center";
+
+        if (box.type === "select") {
+          el.className = "field-select-container";
+          
+          const select = document.createElement("select");
+          select.className = "field-select-dropdown";
+          select.style.fontSize = box.fontSize;
+          select.style.color = box.color;
+          select.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
+          select.style.fontWeight = box.isBold ? "bold" : "normal";
+          select.style.fontStyle = box.isItalic ? "italic" : "normal";
+          select.style.textDecoration = box.isUnderline ? "underline" : "none";
+          select.style.textAlign = box.alignH || "center";
+
+          const optionsList = (box.options || "Option 1, Option 2").split(',');
+          optionsList.forEach(opt => {
+            const o = document.createElement("option");
+            o.value = opt.trim();
+            o.innerText = opt.trim();
+            select.appendChild(o);
+          });
+
+          el.appendChild(select);
+
+        } else if (box.type === "date") {
+          el.className = "field-editable";
+          
+          const content = document.createElement("div");
+          content.style.fontSize = box.fontSize;
+          content.style.color = box.color;
+          content.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
+          content.style.fontWeight = box.isBold ? "bold" : "normal";
+          content.style.fontStyle = box.isItalic ? "italic" : "normal";
+          content.style.textDecoration = box.isUnderline ? "underline" : "none";
+          content.style.textAlign = box.alignH || "center";
+          content.style.width = "100%";
+          content.contentEditable = "true";
+          content.innerText = formattedDateToday;
+
+          el.appendChild(content);
+
+        } else {
+          const content = document.createElement("div");
+          content.style.fontSize = box.fontSize;
+          content.style.color = box.color;
+          content.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
+          content.style.fontWeight = box.isBold ? "bold" : "normal";
+          content.style.fontStyle = box.isItalic ? "italic" : "normal";
+          content.style.textDecoration = box.isUnderline ? "underline" : "none";
+          content.style.textAlign = box.alignH || "center";
+          content.style.width = "100%";
+          content.innerText = box.text;
+
+          if (box.isLocked) {
+            el.className = "field-locked";
+          } else {
+            el.className = "field-editable";
+            content.contentEditable = "true";
+          }
+
+          el.appendChild(content);
+        }
+
+        fillerPaper.appendChild(el);
+      });
+
+      switchView("filler-view");
+    }
+
+    async function downloadPDF() {
+      const btn = document.getElementById("download-pdf-btn");
+      const paper = document.getElementById("filler-paper");
+
+      btn.innerText = "⏳ Rendering PDF...";
+      btn.disabled = true;
+
+      paper.classList.add("exporting-pdf");
+
+      try {
+        const canvas = await html2canvas(paper, {
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          logging: false
+        });
+
+        const imgData = canvas.toDataURL("image/jpeg", 1.0);
+
+        const width = paper.offsetWidth;
+        const height = paper.offsetHeight;
+        const orientation = width > height ? "landscape" : "portrait";
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: orientation,
+          unit: "px",
+          format: [width, height]
+        });
+
+        pdf.addImage(imgData, "JPEG", 0, 0, width, height);
+
+        const filename = (currentActiveTemplate ? currentActiveTemplate.name : "Document") + ".pdf";
+        pdf.save(filename);
+
+      } catch (error) {
+        alert("Error generating PDF: " + error.message);
+      } finally {
+        paper.classList.remove("exporting-pdf");
+        btn.innerText = "📥 Download High-Quality PDF";
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
