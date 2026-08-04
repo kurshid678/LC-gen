@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Template & Document Studio Pro Govt Urdu No 01 School BNT</title>
+  <title>Template & Document Studio Pro</title>
   
   <!-- Google Fonts for Certificate Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@
     .btn-danger { background: #dc2626; }
     .btn-danger:hover { background: #b91c1c; }
 
-    /* Style Button Controls (Bold/Italic/Underline) */
+    /* Style Button Controls */
     .style-btn-group { display: flex; gap: 6px; }
     .style-btn { flex: 1; padding: 8px; background: #0f172a; border: 1px solid var(--border-color); color: #fff; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s; text-align: center; }
     .style-btn.active { background: var(--primary); border-color: var(--accent); }
@@ -113,7 +113,8 @@
     
     .textbox-content { 
       outline: none; width: 100%; font-size: 16px; color: #000000; 
-      overflow: hidden; word-break: break-word; white-space: pre-wrap; padding: 6px; box-sizing: border-box; 
+      overflow: visible; word-break: break-word; white-space: pre-wrap; padding: 2px 4px; box-sizing: border-box; 
+      line-height: 1.2;
     }
 
     .preview-badge {
@@ -138,22 +139,57 @@
     #filler-view { flex-direction: column; align-items: center; padding: 36px; overflow-y: auto; gap: 24px; background: #0b0f19; }
     .filler-actions { display: flex; gap: 14px; background: var(--sidebar-bg); padding: 14px 28px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.4); z-index: 5; }
     
-    .field-locked { position: absolute; border: none !important; background: transparent !important; pointer-events: none; box-sizing: border-box; overflow: hidden; white-space: pre-wrap; word-break: break-word; padding: 6px; display: flex; }
-    .field-editable { position: absolute; border: none !important; background: transparent !important; outline: none !important; box-sizing: border-box; overflow: hidden; white-space: pre-wrap; word-break: break-word; padding: 6px; border-radius: 4px; transition: background 0.2s; display: flex; }
-    .field-editable:focus { background: rgba(255, 255, 255, 0.2) !important; }
+    .field-locked, .field-editable, .field-select-container { 
+      position: absolute; 
+      border: none !important; 
+      background: transparent !important; 
+      box-sizing: border-box; 
+      overflow: visible; 
+      white-space: pre-wrap; 
+      word-break: break-word; 
+      padding: 0px; 
+      display: flex; 
+      line-height: 1.2;
+    }
 
-    .field-select-container { position: absolute; display: flex; box-sizing: border-box; }
-    .field-select-dropdown { width: 100%; border: 1px dashed var(--accent); background: rgba(255, 255, 255, 0.9); border-radius: 4px; outline: none; font-family: inherit; cursor: pointer; padding: 2px 6px; }
-    .field-select-dropdown:focus { border-style: solid; border-color: var(--primary); background: #ffffff; }
+    .field-editable-inner {
+      width: 100%;
+      outline: none;
+      border-radius: 4px;
+      padding: 2px 4px;
+      line-height: 1.2;
+      transition: background 0.2s;
+    }
+    .field-editable-inner:focus {
+      background: rgba(255, 255, 255, 0.25) !important;
+    }
 
-    .exporting-pdf .field-editable { background: transparent !important; }
+    /* Style for Selection Dropdown in Fill Mode */
+    .field-select-dropdown {
+      width: 100%;
+      border: 1px dashed var(--accent);
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 4px;
+      outline: none;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1.2;
+      color: #000;
+    }
+    .field-select-dropdown:focus {
+      border-style: solid;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .exporting-pdf .field-editable-inner { background: transparent !important; }
     .exporting-pdf .field-select-dropdown { border: none !important; background: transparent !important; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🎨 <span>Studio</span> Govt Urdu No 01 School BNT</h1>
+    <h1>🎨 <span>Studio</span> Template Pro</h1>
     <div class="nav-tabs">
       <button class="nav-btn" id="nav-btn-creator" onclick="startNewTemplate()">Create Template</button>
       <button class="nav-btn active" id="nav-btn-saved" onclick="switchView('saved-view')">Saved Templates</button>
@@ -208,7 +244,7 @@
           <h2>2. Add Elements</h2>
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <button class="btn btn-secondary" onclick="addTextBox()">+ Add Movable Text Box</button>
-            <button class="btn btn-secondary" style="background: #0284c7;" onclick="addSelectBox()">Add selction</button>
+            <button class="btn btn-secondary" style="background: #0284c7;" onclick="addSelectBox()">+ Add Selection Dropdown</button>
             <button class="btn btn-secondary" style="background: #059669;" onclick="addDateBox()">+ Add Auto-Date Field 📅</button>
           </div>
         </div>
@@ -227,13 +263,12 @@
             </div>
           </div>
 
-          <!-- Font Style & Family Options -->
           <div class="form-group">
             <label>Font Family / Style</label>
             <select id="prop-font-family" onchange="updateSelectedBoxStyle()">
               <option value="'Inter', sans-serif">Standard Modern (Inter)</option>
               <option value="'Cinzel', serif">Certificate Classic (Cinzel Serif)</option>
-              <option value="'Playfair Display', serif">Elegant Elegant (Playfair)</option>
+              <option value="'Playfair Display', serif">Elegant (Playfair)</option>
               <option value="'Great Vibes', cursive">Script / Cursive Signature (Great Vibes)</option>
               <option value="'Courier New', monospace">Technical (Monospace)</option>
               <option value="'Georgia', serif">Traditional Serif (Georgia)</option>
@@ -282,13 +317,13 @@
 
           <div class="form-group" id="select-options-group" style="display: none;">
             <label for="prop-select-options">Dropdown Options (Comma separated)</label>
-            <input type="text" id="prop-select-options" value="Option 1, Option 2, Option 3" placeholder="Pass, Fail" onchange="updateSelectedBoxStyle()">
+            <input type="text" id="prop-select-options" value="" placeholder="e.g. Option 1, Option 2, Option 3" onchange="updateSelectedBoxStyle()">
           </div>
 
           <div class="form-group" id="lock-option-group" style="margin-top: 6px;">
             <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; color: #e2e8f0;">
               <input type="checkbox" id="prop-lock" onchange="updateSelectedBoxStyle()" style="width: 16px; height: 16px;">
-              <strong>Lock Text Content</strong> (Make Read-Only)
+              <strong>Lock Element</strong> (Make Read-Only / Non-Editable)
             </label>
           </div>
         </div>
@@ -506,10 +541,12 @@
       const fontWeight = data ? (data.isBold ? "bold" : "normal") : "bold";
       const fontStyle = data ? (data.isItalic ? "italic" : "normal") : "normal";
       const textDecoration = data ? (data.isUnderline ? "underline" : "none") : "none";
-      const options = data ? data.options : "Grade A, Grade B, Grade C, Distinction";
+      const options = data ? data.options : "";
+      const isLocked = data ? data.isLocked : false;
 
       tb.dataset.type = "select";
       tb.dataset.options = options;
+      tb.dataset.isLocked = isLocked;
       tb.dataset.alignH = alignH;
       tb.dataset.alignV = alignV;
       tb.dataset.fontFamily = fontFamily;
@@ -517,9 +554,11 @@
       tb.dataset.isItalic = fontStyle === "italic";
       tb.dataset.isUnderline = textDecoration === "underline";
 
+      const displayOption = options.trim() ? options.split(',')[0].trim() : "Empty Dropdown";
+
       tb.innerHTML = `
         <span class="delete-tb" onclick="deleteBox('${id}', event)">×</span>
-        <div class="textbox-content" style="font-size: ${fontSize}; color: ${fontColor}; font-family: ${fontFamily}; font-weight: ${fontWeight}; font-style: ${fontStyle}; text-decoration: ${textDecoration}; text-align: ${alignH};">[Dropdown: ${options.split(',')[0].trim()}]</div>
+        <div class="textbox-content" style="font-size: ${fontSize}; color: ${fontColor}; font-family: ${fontFamily}; font-weight: ${fontWeight}; font-style: ${fontStyle}; text-decoration: ${textDecoration}; text-align: ${alignH};">[Dropdown: ${displayOption}]</div>
         <span class="preview-badge">Dropdown Field</span>
       `;
 
@@ -607,10 +646,9 @@
       panel.style.pointerEvents = "auto";
 
       const isSelect = box.dataset.type === "select";
-      const isText = box.dataset.type === "text";
 
       document.getElementById("select-options-group").style.display = isSelect ? "flex" : "none";
-      document.getElementById("lock-option-group").style.display = isText ? "flex" : "none";
+      document.getElementById("lock-option-group").style.display = "flex";
 
       document.getElementById("prop-font-size").value = parseInt(window.getComputedStyle(content).fontSize) || 18;
       document.getElementById("prop-color").value = rgbToHex(window.getComputedStyle(content).color) || "#000000";
@@ -620,15 +658,13 @@
       document.getElementById("prop-align-h").value = box.dataset.alignH || "center";
       document.getElementById("prop-align-v").value = box.dataset.alignV || "center";
 
-      // Style toggles
       document.getElementById("btn-bold").classList.toggle("active", box.dataset.isBold === "true");
       document.getElementById("btn-italic").classList.toggle("active", box.dataset.isItalic === "true");
       document.getElementById("btn-underline").classList.toggle("active", box.dataset.isUnderline === "true");
+      document.getElementById("prop-lock").checked = box.dataset.isLocked === "true";
 
       if (isSelect) {
-        document.getElementById("prop-select-options").value = box.dataset.options || "Option 1, Option 2";
-      } else if (isText) {
-        document.getElementById("prop-lock").checked = box.dataset.isLocked === "true";
+        document.getElementById("prop-select-options").value = box.dataset.options || "";
       }
     }
 
@@ -663,6 +699,7 @@
       const alignH = document.getElementById("prop-align-h").value;
       const alignV = document.getElementById("prop-align-v").value;
       const fontFamily = document.getElementById("prop-font-family").value;
+      const isLocked = document.getElementById("prop-lock").checked;
 
       content.style.fontSize = document.getElementById("prop-font-size").value + "px";
       content.style.color = document.getElementById("prop-color").value;
@@ -676,14 +713,13 @@
       box.dataset.alignH = alignH;
       box.dataset.alignV = alignV;
       box.dataset.fontFamily = fontFamily;
+      box.dataset.isLocked = isLocked;
 
       if (box.dataset.type === "select") {
         const opts = document.getElementById("prop-select-options").value;
         box.dataset.options = opts;
-        const firstOpt = opts.split(',')[0].trim();
+        const firstOpt = opts.trim() ? opts.split(',')[0].trim() : "Empty Dropdown";
         content.innerText = `[Dropdown: ${firstOpt}]`;
-      } else if (box.dataset.type === "text") {
-        box.dataset.isLocked = document.getElementById("prop-lock").checked;
       }
     }
 
@@ -940,7 +976,7 @@
 
       const formattedDateToday = getTodayFormattedDDMMYYYY();
 
-      tpl.boxes.forEach(box => {
+      tpl.boxes.forEach((box) => {
         const el = document.createElement("div");
         el.style.left = box.left;
         el.style.top = box.top;
@@ -949,32 +985,56 @@
         el.style.alignItems = box.alignV || "center";
 
         if (box.type === "select") {
-          el.className = "field-select-container";
-          
-          const select = document.createElement("select");
-          select.className = "field-select-dropdown";
-          select.style.fontSize = box.fontSize;
-          select.style.color = box.color;
-          select.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
-          select.style.fontWeight = box.isBold ? "bold" : "normal";
-          select.style.fontStyle = box.isItalic ? "italic" : "normal";
-          select.style.textDecoration = box.isUnderline ? "underline" : "none";
-          select.style.textAlign = box.alignH || "center";
+          if (box.isLocked) {
+            // Locked Select Box: Static Read-Only Text
+            el.className = "field-locked";
+            const content = document.createElement("div");
+            content.style.fontSize = box.fontSize;
+            content.style.color = box.color;
+            content.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
+            content.style.fontWeight = box.isBold ? "bold" : "normal";
+            content.style.fontStyle = box.isItalic ? "italic" : "normal";
+            content.style.textDecoration = box.isUnderline ? "underline" : "none";
+            content.style.textAlign = box.alignH || "center";
+            content.style.width = "100%";
+            content.innerText = box.options ? box.options.split(',')[0].trim() : "";
+            el.appendChild(content);
+          } else {
+            // Unlocked Editable Dropdown
+            el.className = "field-select-container";
+            const selectDropdown = document.createElement("select");
+            selectDropdown.className = "field-select-dropdown";
+            selectDropdown.style.fontSize = box.fontSize;
+            selectDropdown.style.color = box.color;
+            selectDropdown.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
+            selectDropdown.style.fontWeight = box.isBold ? "bold" : "normal";
+            selectDropdown.style.fontStyle = box.isItalic ? "italic" : "normal";
+            selectDropdown.style.textDecoration = box.isUnderline ? "underline" : "none";
+            selectDropdown.style.textAlign = box.alignH || "center";
 
-          const optionsList = (box.options || "Option 1, Option 2").split(',');
-          optionsList.forEach(opt => {
-            const o = document.createElement("option");
-            o.value = opt.trim();
-            o.innerText = opt.trim();
-            select.appendChild(o);
-          });
+            const optionsList = box.options ? box.options.split(',') : [];
+            if (optionsList.length === 0 || !box.options.trim()) {
+              const o = document.createElement("option");
+              o.value = "";
+              o.innerText = "-- Select --";
+              selectDropdown.appendChild(o);
+            } else {
+              optionsList.forEach(opt => {
+                const o = document.createElement("option");
+                o.value = opt.trim();
+                o.innerText = opt.trim();
+                selectDropdown.appendChild(o);
+              });
+            }
 
-          el.appendChild(select);
+            el.appendChild(selectDropdown);
+          }
 
         } else if (box.type === "date") {
           el.className = "field-editable";
           
           const content = document.createElement("div");
+          content.className = "field-editable-inner";
           content.style.fontSize = box.fontSize;
           content.style.color = box.color;
           content.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
@@ -990,6 +1050,7 @@
 
         } else {
           const content = document.createElement("div");
+          content.className = "field-editable-inner";
           content.style.fontSize = box.fontSize;
           content.style.color = box.color;
           content.style.fontFamily = box.fontFamily || "'Inter', sans-serif";
@@ -1016,12 +1077,41 @@
       switchView("filler-view");
     }
 
+    // High Quality PDF Download Function
     async function downloadPDF() {
       const btn = document.getElementById("download-pdf-btn");
       const paper = document.getElementById("filler-paper");
 
       btn.innerText = "⏳ Rendering PDF...";
       btn.disabled = true;
+
+      // Temporary Elements Store
+      const selectElementsToRestore = [];
+
+      // Convert all interactive <select> dropdowns into pure text elements before capturing PDF
+      paper.querySelectorAll(".field-select-container").forEach(container => {
+        const select = container.querySelector("select");
+        if (select) {
+          const selectedText = select.options[select.selectedIndex] ? select.options[select.selectedIndex].text : select.value;
+          
+          const textNode = document.createElement("div");
+          textNode.className = "field-editable-inner pdf-temp-node";
+          textNode.style.fontSize = select.style.fontSize;
+          textNode.style.color = select.style.color;
+          textNode.style.fontFamily = select.style.fontFamily;
+          textNode.style.fontWeight = select.style.fontWeight;
+          textNode.style.fontStyle = select.style.fontStyle;
+          textNode.style.textDecoration = select.style.textDecoration;
+          textNode.style.textAlign = select.style.textAlign;
+          textNode.style.width = "100%";
+          textNode.innerText = selectedText;
+
+          select.style.display = "none";
+          container.appendChild(textNode);
+
+          selectElementsToRestore.push({ select, textNode });
+        }
+      });
 
       paper.classList.add("exporting-pdf");
 
@@ -1030,7 +1120,11 @@
           scale: 2,
           useCORS: true,
           allowTaint: true,
-          logging: false
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: paper.offsetWidth,
+          windowHeight: paper.offsetHeight
         });
 
         const imgData = canvas.toDataURL("image/jpeg", 1.0);
@@ -1054,6 +1148,12 @@
       } catch (error) {
         alert("Error generating PDF: " + error.message);
       } finally {
+        // Restore dropdown interactive state
+        selectElementsToRestore.forEach(item => {
+          item.select.style.display = "";
+          item.textNode.remove();
+        });
+
         paper.classList.remove("exporting-pdf");
         btn.innerText = "📥 Download High-Quality PDF";
         btn.disabled = false;
